@@ -1,15 +1,22 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.nadiatarashkevich.displayideversion</id>
-    <name>DisplayIDEVersion</name>
-    <vendor>nadia-tarashkevich</vendor>
+    <name>Display IDE Version</name>
+    <vendor>Nadia Tarashkevich</vendor>
 
     <depends>com.intellij.modules.platform</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.nadiatarashkevich.displayideversion.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.nadiatarashkevich.displayideversion.startup.MyProjectActivity" />
+        <statusBarWidgetFactory id="IDEVersionStatusBarWidget" implementation="com.github.nadiatarashkevich.displayideversion.widgets.IDEVersionStatusBarWidgetFactory" />
+        <notificationGroup id="IDE Version Notifications" displayType="BALLOON" key="notification.group.name"/>
     </extensions>
+
+    <actions>
+        <action id="com.github.nadiatarashkevich.displayideversion.actions.IDEVersionAction"
+                class="com.github.nadiatarashkevich.displayideversion.actions.IDEVersionAction">
+            <add-to-group group-id="MainToolbarRight" anchor="first"/>
+        </action>
+    </actions>
 </idea-plugin>
